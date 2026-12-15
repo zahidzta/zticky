@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Zticky</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_tab_wallpaper">Wallpaper</string>
+    <string name="dashboard_tab_widgets">Widgets</string>
+    <string name="dashboard_fab_new">New</string>
+    <string name="dashboard_empty_state">You don\'t have any items yet. Tap + to create one.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_back">Back</string>
+    <string name="settings_section_preferences">Preferences</string>
+    <string name="settings_section_about">About</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_theme">Theme</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_system">System</string>
+    <string name="settings_developer_info">Developer info</string>
+    <string name="settings_version">Version</string>
+    <string name="settings_choose_theme">Choose theme</string>
+    <string name="settings_choose_language">Choose language</string>
+    <string name="settings_close">Close</string>
+
+    <string name="language_system">System default</string>
+    <string name="language_spanish">Español</string>
+    <string name="language_english">English</string>
+
+    <!-- Delete dialog -->
+    <string name="delete_dialog_title">Delete item</string>
+    <string name="delete_dialog_message">Are you sure you want to delete this item? This action cannot be undone.</string>
+    <string name="delete_dialog_cancel">Cancel</string>
+    <string name="delete_dialog_confirm">Delete</string>
+
+    <!-- Wallpaper Form -->
+    <string name="wallpaper_form_title">Wallpaper</string>
+    <string name="wallpaper_form_connect_calendar">Connect calendar</string>
+    <string name="wallpaper_form_calendar_connected">Calendar connected ✓</string>
+    <string name="wallpaper_form_field_title">Title</string>
+    <string name="wallpaper_form_items">Items</string>
+    <string name="wallpaper_form_add_item">+ Add item</string>
+    <string name="wallpaper_form_move_up">Move up</string>
+    <string name="wallpaper_form_move_down">Move down</string>
+    <string name="wallpaper_form_delete_task">Delete task</string>
+    <string name="wallpaper_form_fonts">Fonts</string>
+    <string name="wallpaper_form_size">Size: %1$dsp</string>
+    <string name="wallpaper_form_styles_colors">Styles and Colors</string>
+    <string name="wallpaper_form_screen_position">Screen position</string>
+    <string name="wallpaper_form_location">Location</string>
+    <string name="wallpaper_form_location_lock">Lock</string>
+    <string name="wallpaper_form_location_home">Home</string>
+    <string name="wallpaper_form_location_both">Both</string>
+    <string name="wallpaper_form_set_wallpaper">Set wallpaper</string>
+    <string name="wallpaper_form_update">Update</string>
+    <string name="wallpaper_form_cancel">Cancel</string>
+    <string name="wallpaper_form_back">Back</string>
+
+    <!-- Style names -->
+    <string name="style_ocean">Ocean</string>
+    <string name="style_charcoal">Charcoal</string>
+    <string name="style_night">Night</string>
+    <string name="style_violet">Violet</string>
+    <string name="style_graphite">Graphite</string>
+
+    <!-- Style & Color Customization -->
+    <string name="style_postit_header">Post-it style</string>
+    <string name="style_widget_design_header">Widget design</string>
+    <string name="style_colors_header">Colors</string>
+    <string name="color_background">Background</string>
+    <string name="color_note">Note color</string>
+    <string name="color_text">Text color</string>
+    <string name="color_transparent">Transparent</string>
+    <string name="color_picker_title">Choose color</string>
+    <string name="color_picker_hex_label">Hex</string>
+    <string name="color_picker_presets">Quick colors</string>
+    <string name="color_picker_apply">Apply</string>
+    <string name="color_picker_cancel">Cancel</string>
+    <string name="note_style_classic">Classic</string>
+    <string name="note_style_folded">Post-it</string>
+    <string name="note_style_rounded">Extra rounded</string>
+    <string name="note_style_square">Square</string>
+    <string name="note_style_outlined">Outlined</string>
+    <string name="note_style_taped">Taped</string>
+    <string name="note_style_pinned">Pinned</string>
+    <string name="note_style_header_card">Header</string>
+    <string name="note_style_lined">Lined</string>
+    <string name="preview_live_label">Preview</string>
+
+    <!-- Preview dialog -->
+    <string name="preview_title">Preview</string>
+    <string name="preview_apply">Apply</string>
+    <string name="preview_cancel">Cancel</string>
+
+    <!-- Widget Form -->
+    <string name="widget_form_title">Widget</string>
+    <string name="widget_form_content_type">Content Type</string>
+    <string name="widget_form_list">List</string>
+    <string name="widget_form_checklist">Checklist</string>
+    <string name="widget_form_style">Style</string>
+    <string name="widget_form_create">Create widget</string>
+
+    <!-- Calendar permission -->
+    <string name="calendar_permission_title">Calendar permission</string>
+    <string name="calendar_permission_message">Zticky needs access to your calendar to automatically bring today\'s events and add them to your note. It only reads the information, it\'s never modified or shared.</string>
+    <string name="calendar_permission_continue">Continue</string>
+    <string name="calendar_permission_cancel">Cancel</string>
+
+    <string name="dashboard_action_set">Set</string>
+    <string name="dashboard_action_edit">Edit</string>
+    <string name="dashboard_action_delete">Delete</string>
+
+    <string name="preview_content_description">Wallpaper preview</string>
+
+    <string name="widget_style_modern_dark">Modern Dark</string>
+    <string name="widget_style_minimalist">Minimalist</string>
+    <string name="widget_configure_prompt">Configure this widget from Zticky</string>
+    <string name="widget_empty_tasks">No items yet</string>
+    <string name="widget_preview_title">My tasks</string>
+    <string name="widget_preview_item_1">Sample task</string>
+    <string name="widget_preview_item_2">Another task</string>
+
+    <string name="status_wallpaper_applied">Wallpaper applied</string>
+    <string name="status_wallpaper_preview_error">Could not generate preview: %1$s</string>
+    <string name="status_wallpaper_apply_error">Could not apply wallpaper: %1$s</string>
+    <string name="status_widget_pin_requested">Confirm on your home screen to add the widget</string>
+    <string name="status_widget_pin_unsupported">Your launcher does not support pinning widgets automatically</string>
+
+    <string name="validation_empty_note">Add a title or at least one item</string>
+    <string name="error_note_not_found">Note not found</string>
+    <string name="calendar_read_error">Could not read calendar events</string>
+    <string name="calendar_no_events_today">Connected to calendar — no events found for today</string>
+    <string name="calendar_event_untitled">(Untitled)</string>
+    <string name="calendar_permission_denied_title">Permission required</string>
+    <string name="calendar_permission_denied_message">Calendar permission was denied. Enable it in App Settings to sync today\'s events.</string>
+    <string name="calendar_open_settings">Open settings</string>
+
+    <string name="settings_developer_dialog_title">About Zticky</string>
+    <string name="settings_developer_dialog_message">Zticky helps you keep reminders and tasks always visible on your wallpaper and home screen widgets.\n\nDeveloped by Zahid.</string>
+
+    <string name="position_top_left">Top left</string>
+    <string name="position_top_center">Top center</string>
+    <string name="position_top_right">Top right</string>
+    <string name="position_center_left">Center left</string>
+    <string name="position_center">Center</string>
+    <string name="position_center_right">Center right</string>
+    <string name="position_bottom_left">Bottom left</string>
+    <string name="position_bottom_center">Bottom center</string>
+    <string name="position_bottom_right">Bottom right</string>
+
+    <string name="wallpaper_more_items">+%1$d more</string>
+</resources>
