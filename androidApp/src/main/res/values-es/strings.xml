@@ -137,7 +137,12 @@
     <string name="calendar_open_settings">Abrir ajustes</string>
 
     <string name="settings_developer_dialog_title">Acerca de Zticky</string>
-    <string name="settings_developer_dialog_message">Zticky te ayuda a mantener tus recordatorios y tareas siempre visibles en tu fondo de pantalla y widgets.\n\nDesarrollado por Zahid.</string>
+    <string name="settings_developer_dialog_message">Zticky te ayuda a mantener tus recordatorios y tareas siempre visibles en tu fondo de pantalla y widgets.</string>
+    <string name="settings_developer_open_source">Zticky es un proyecto de código abierto bajo licencia MIT. ¡Las contribuciones son bienvenidas!</string>
+    <string name="settings_developer_github_label">Desarrollador</string>
+    <string name="settings_developer_github_handle">\@zahidzta</string>
+    <string name="settings_developer_repo_label">Código fuente</string>
+    <string name="settings_developer_repo_value">github.com/zahidzta/zticky</string>
 
     <string name="position_top_left">Arriba izquierda</string>
     <string name="position_top_center">Arriba centro</string>

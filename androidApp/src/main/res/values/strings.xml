@@ -137,7 +137,12 @@
     <string name="calendar_open_settings">Open settings</string>
 
     <string name="settings_developer_dialog_title">About Zticky</string>
-    <string name="settings_developer_dialog_message">Zticky helps you keep reminders and tasks always visible on your wallpaper and home screen widgets.\n\nDeveloped by Zahid.</string>
+    <string name="settings_developer_dialog_message">Zticky helps you keep reminders and tasks always visible on your wallpaper and home screen widgets.</string>
+    <string name="settings_developer_open_source">Zticky is an open-source project released under the MIT License. Contributions are welcome!</string>
+    <string name="settings_developer_github_label">Developer</string>
+    <string name="settings_developer_github_handle">\@zahidzta</string>
+    <string name="settings_developer_repo_label">Source code</string>
+    <string name="settings_developer_repo_value">github.com/zahidzta/zticky</string>
 
     <string name="position_top_left">Top left</string>
     <string name="position_top_center">Top center</string>

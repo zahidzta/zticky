@@ -1,3 +1,4 @@
+import java.util.Properties
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -34,6 +35,17 @@ dependencies {
     testImplementation(libs.junit)
 }
 
+val localProps = Properties().apply {
+    val file = rootProject.file("local.properties")
+    if (file.exists()) {
+        file.inputStream().use { load(it) }
+    }
+}
+
+fun releaseProp(key: String): String? =
+    localProps.getProperty(key)?.takeIf { it.isNotBlank() }
+        ?: System.getenv(key)?.takeIf { it.isNotBlank() }
+
 android {
     namespace = "org.zahidzta.project"
     compileSdk = libs.versions.android.compileSdk.get().toInt()
@@ -43,7 +55,24 @@ android {
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
         versionCode = 1
-        versionName = "1.0"
+        versionName = "1.0.0"
+    }
+    signingConfigs {
+        val storeFilePath = releaseProp("RELEASE_STORE_FILE")
+        val storePwd = releaseProp("RELEASE_STORE_PASSWORD")
+        val keyAliasName = releaseProp("RELEASE_KEY_ALIAS")
+        val keyPwd = releaseProp("RELEASE_KEY_PASSWORD")
+        if (storeFilePath != null && storePwd != null &&
+            keyAliasName != null && keyPwd != null &&
+            file(storeFilePath).exists()
+        ) {
+            create("release") {
+                storeFile = file(storeFilePath)
+                storePassword = storePwd
+                keyAlias = keyAliasName
+                keyPassword = keyPwd
+            }
+        }
     }
     packaging {
         resources {
@@ -53,6 +82,9 @@ android {
     buildTypes {
         getByName("release") {
             isMinifyEnabled = false
+            signingConfigs.findByName("release")?.let {
+                signingConfig = it
+            }
         }
     }
     compileOptions {

@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zticky — Sticky Notes for Wallpaper &amp; Widgets</title>
+  <meta
+    id="meta-description"
+    name="description"
+    content="Offline-first open-source Android app to pin customizable sticky notes onto your lock screen, home wallpaper, and interactive widgets with calendar sync."
+  />
+  <meta name="theme-color" content="#0B0B0F" />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="apple-touch-icon" href="assets/logo.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#top" class="brand" aria-label="Zticky home">
+        <img src="assets/logo.png" alt="Zticky logo" class="brand-logo" width="34" height="34" />
+        <span class="brand-name">Zticky</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features" data-i18n="nav_features">Features</a>
+        <a href="#demo" data-i18n="nav_demo">Interactive Demo</a>
+        <a href="#platforms" data-i18n="nav_platforms">Platforms</a>
+        <a href="#install" data-i18n="nav_install">Install</a>
+        <a href="#opensource" data-i18n="nav_opensource">Open Source</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn" data-lang="es">ES</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <button
+          type="button"
+          id="theme-toggle"
+          class="icon-btn"
+          aria-label="Toggle theme"
+          title="Toggle Dark / Light"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+        <a
+          href="https://github.com/zahidzta/zticky/releases/latest/download/zticky-v1.0.0.apk"
+          class="btn btn-primary btn-sm js-download-link"
+          data-i18n="nav_download"
+        >Download APK</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-badge-row">
+            <span class="pill-badge">
+              <img src="assets/logo.png" alt="" width="18" height="18" class="pill-logo" />
+              <span data-i18n="hero_badge">Open Source · MIT · Android 7.0+</span>
+            </span>
+          </div>
+
+          <h1 data-i18n="hero_title">Your tasks, always visible. Right on your screen.</h1>
+          <p class="hero-subtitle" data-i18n="hero_subtitle">
+            Zticky turns your reminders, checklists, and today's calendar events into custom sticky notes rendered directly onto your lock screen, home wallpaper, or interactive widgets — 100% offline.
+          </p>
+
+          <div class="hero-cta">
+            <a
+              href="https://github.com/zahidzta/zticky/releases/latest/download/zticky-v1.0.0.apk"
+              class="btn btn-primary btn-lg js-download-link"
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span data-i18n="hero_download">Download APK</span>
+            </a>
+            <a href="#demo" class="btn btn-secondary btn-lg" data-i18n="hero_try_demo">Try Interactive Demo</a>
+            <a
+              href="https://github.com/zahidzta/zticky"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-ghost btn-lg"
+              data-i18n="hero_github"
+            >GitHub Repo</a>
+          </div>
+
+          <p class="release-meta" id="release-meta">
+            <span class="release-dot"></span>
+            <span id="release-meta-text" data-i18n="release_meta_default">Latest release: v1.0.0 · Signed Android APK</span>
+          </p>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-phone">
+            <div class="phone-notch"></div>
+            <div class="hero-phone-screen">
+              <div class="hero-clock">09:41</div>
+              <div class="hero-date" data-i18n="hero_mock_date">Tuesday, Dec 15</div>
+              <div class="hero-sticky folded-note">
+                <div class="hero-sticky-title" data-i18n="hero_mock_title">Today's Focus</div>
+                <ul class="hero-sticky-list">
+                  <li data-i18n="hero_mock_item_1">• 10:00 Design sync</li>
+                  <li data-i18n="hero_mock_item_2">• Ship v1.0.0 APK</li>
+                  <li data-i18n="hero_mock_item_3">• Review iOS PRs</li>
+                </ul>
+                <span class="fold-corner"></span>
+              </div>
+              <div class="hero-widget-card">
+                <div class="hero-widget-header">
+                  <span data-i18n="hero_mock_widget_title">Checklist</span>
+                  <span class="mini-pill">Glance</span>
+                </div>
+                <div class="hero-check-row done">
+                  <span class="mini-check checked">✓</span>
+                  <span data-i18n="hero_mock_check_1">Morning workout</span>
+                </div>
+                <div class="hero-check-row">
+                  <span class="mini-check"></span>
+                  <span data-i18n="hero_mock_check_2">Reply emails</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Zticky / Features -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" data-i18n="features_eyebrow">WHY ZTICKY</span>
+          <h2 data-i18n="features_title">Zero friction between unlocking your phone and remembering what matters</h2>
+          <p data-i18n="features_subtitle">
+            Traditional to-do apps hide behind an icon. Zticky puts your priorities where you naturally look dozens of times a day.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="card feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="5" y="2" width="14" height="20" rx="2"></rect>
+                <path d="M9 7h6v6H9z"></path>
+              </svg>
+            </div>
+            <h3 data-i18n="feat_1_title">Wallpaper Sticky Notes</h3>
+            <p data-i18n="feat_1_desc">
+              Generate crisp full-resolution bitmaps tailored to your screen and apply them to your Lock Screen, Home Screen, or both in one tap.
+            </p>
+          </article>
+
+          <article class="card feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 11 12 14 22 4"></polyline>
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+              </svg>
+            </div>
+            <h3 data-i18n="feat_2_title">Interactive Glance Widgets</h3>
+            <p data-i18n="feat_2_desc">
+              Pin Jetpack Glance widgets right onto your home screen. Choose clean bullet Lists or interactive Checklists you can check off on the spot.
+            </p>
+          </article>
+
+          <article class="card feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+            </div>
+            <h3 data-i18n="feat_3_title">Automatic Calendar Sync</h3>
+            <p data-i18n="feat_3_desc">
+              Connect your device calendar to merge today's events with your manual tasks automatically via WorkManager — refreshed daily and on calendar changes.
+            </p>
+          </article>
+
+          <article class="card feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle>
+                <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle>
+                <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle>
+                <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle>
+                <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path>
+              </svg>
+            </div>
+            <h3 data-i18n="feat_4_title">9 Styles &amp; Full Color Control</h3>
+            <p data-i18n="feat_4_desc">
+              Pick from Classic, Post-it, Taped, Pinned, Lined, Header, Outlined, Extra Rounded, or Square — plus custom HSV/Hex colors and 3×3 screen placement.
+            </p>
+          </article>
+
+          <article class="card feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </div>
+            <h3 data-i18n="feat_5_title">100% Offline &amp; Private</h3>
+            <p data-i18n="feat_5_desc">
+              Zero accounts, zero cloud servers, zero analytics, and zero ads. Everything stays in your device's local Room SQLite database.
+            </p>
+          </article>
+
+          <article class="card feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+              </svg>
+            </div>
+            <h3 data-i18n="feat_6_title">Bilingual &amp; Adaptive Theme</h3>
+            <p data-i18n="feat_6_desc">
+              Switch between Dark, Light, or System themes and English or Spanish directly inside Zticky's settings.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Demo -->
+    <section id="demo" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" data-i18n="demo_eyebrow">INTERACTIVE DEMO</span>
+          <h2 data-i18n="demo_title">Customize a sticky note right in your browser</h2>
+          <p data-i18n="demo_subtitle">
+            Test Zticky's real note styles, color palette, 3×3 wallpaper grid, calendar sync, and interactive checklist widgets before installing.
+          </p>
+        </div>
+
+        <div class="demo-layout">
+          <!-- Controls -->
+          <div class="card demo-controls">
+            <div class="control-group">
+              <span class="control-label" data-i18n="demo_mode_label">Mode</span>
+              <div class="segmented" role="group">
+                <button type="button" class="seg-btn active" data-demo-mode="wallpaper" data-i18n="demo_mode_wallpaper">Wallpaper</button>
+                <button type="button" class="seg-btn" data-demo-mode="widget" data-i18n="demo_mode_widget">Widget</button>
+              </div>
+            </div>
+
+            <div class="control-group hidden" id="widget-type-group">
+              <span class="control-label" data-i18n="demo_widget_type_label">Widget content</span>
+              <div class="segmented" role="group">
+                <button type="button" class="seg-btn" data-widget-type="LISTA" data-i18n="demo_widget_list">List</button>
+                <button type="button" class="seg-btn active" data-widget-type="CHECKLIST" data-i18n="demo_widget_checklist">Checklist</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="demo-title-input" data-i18n="demo_note_title_label">Note title</label>
+              <input id="demo-title-input" type="text" class="text-input" maxlength="40" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-row-between">
+                <span class="control-label" data-i18n="demo_tasks_label">Tasks &amp; reminders</span>
+                <button type="button" id="demo-calendar-btn" class="toggle-chip">
+                  <span class="chip-dot"></span>
+                  <span data-i18n="demo_calendar_btn">Sync calendar</span>
+                </button>
+              </div>
+
+              <ul id="demo-task-editor-list" class="task-editor-list"></ul>
+
+              <form id="demo-add-task-form" class="add-task-form">
+                <input
+                  id="demo-new-task-input"
+                  type="text"
+                  class="text-input"
+                  maxlength="50"
+                  data-i18n-placeholder="demo_add_placeholder"
+                  placeholder="Add a reminder..."
+                />
+                <button type="submit" class="btn btn-primary btn-sm" data-i18n="demo_add_btn">Add</button>
+              </form>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label" data-i18n="demo_style_label">Note style (9 designs)</span>
+              <div class="style-grid" id="demo-style-grid"></div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-row-between">
+                <span class="control-label" data-i18n="demo_colors_label">Colors</span>
+                <label class="transparent-check hidden" id="demo-transparent-wrap">
+                  <input type="checkbox" id="demo-transparent-bg" />
+                  <span data-i18n="demo_transparent_bg">Transparent background</span>
+                </label>
+              </div>
+
+              <div class="color-tabs">
+                <button type="button" class="color-tab active" data-color-target="pageBg">
+                  <span class="swatch-preview" id="preview-pageBg"></span>
+                  <span data-i18n="demo_color_bg">Background</span>
+                </button>
+                <button type="button" class="color-tab" data-color-target="noteColor">
+                  <span class="swatch-preview" id="preview-noteColor"></span>
+                  <span data-i18n="demo_color_note">Note</span>
+                </button>
+                <button type="button" class="color-tab" data-color-target="textColor">
+                  <span class="swatch-preview" id="preview-textColor"></span>
+                  <span data-i18n="demo_color_text">Text</span>
+                </button>
+              </div>
+
+              <div class="swatch-row" id="demo-swatches"></div>
+            </div>
+
+            <div class="control-two-col">
+              <div class="control-group" id="demo-position-group">
+                <span class="control-label" data-i18n="demo_position_label">Screen position (3×3)</span>
+                <div class="pos-grid" id="demo-pos-grid" role="group" aria-label="3x3 sticky note position"></div>
+              </div>
+
+              <div class="control-group">
+                <span class="control-label" data-i18n="demo_font_label">Font &amp; size</span>
+                <div class="font-chips" id="demo-font-chips">
+                  <button type="button" class="font-chip active" data-font="sans">Default</button>
+                  <button type="button" class="font-chip" data-font="serif">Serif</button>
+                  <button type="button" class="font-chip" data-font="mono">Mono</button>
+                  <button type="button" class="font-chip" data-font="cursive">Cursive</button>
+                </div>
+                <div class="slider-row">
+                  <input id="demo-size-range" type="range" min="11" max="20" step="1" value="14" />
+                  <span id="demo-size-value" class="size-badge">14sp</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Phone Simulator -->
+          <div class="demo-preview-col">
+            <div class="sim-phone">
+              <div class="phone-notch"></div>
+              <div class="sim-screen" id="sim-screen">
+                <div class="sim-statusbar">
+                  <span>09:41</span>
+                  <span id="sim-mode-pill" class="sim-mode-pill">Wallpaper</span>
+                </div>
+
+                <div class="sim-wallpaper-canvas" id="sim-canvas">
+                  <div class="sim-homescreen-icons" id="sim-homescreen-icons" aria-hidden="true">
+                    <div class="app-dot"></div>
+                    <div class="app-dot"></div>
+                    <div class="app-dot"></div>
+                    <div class="app-dot"></div>
+                  </div>
+
+                  <div class="sim-note" id="sim-note" data-style="FOLDED">
+                    <div class="sim-note-tape" aria-hidden="true"></div>
+                    <div class="sim-note-pin" aria-hidden="true"></div>
+                    <div class="sim-note-header-band" aria-hidden="true"></div>
+                    <div class="sim-note-content">
+                      <div class="sim-note-title" id="sim-note-title"></div>
+                      <ul class="sim-note-items" id="sim-note-items"></ul>
+                    </div>
+                    <div class="sim-note-fold" aria-hidden="true"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="sim-hint" id="sim-hint" data-i18n="demo_hint_wallpaper">
+              Move the sticky note across the 3×3 grid or switch to Widget mode to try interactive checkboxes.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Platforms -->
+    <section id="platforms" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" data-i18n="platforms_eyebrow">PLATFORMS</span>
+          <h2 data-i18n="platforms_title">Built with Kotlin Multiplatform</h2>
+          <p data-i18n="platforms_subtitle">
+            Android is ready today. The shared Room database and business logic already compile for iOS — and you are invited to help build the iOS experience.
+          </p>
+        </div>
+
+        <div class="platforms-grid">
+          <article class="card platform-card platform-available">
+            <div class="platform-top">
+              <span class="status-pill status-ready" data-i18n="android_status">Available now</span>
+              <span class="platform-req">Android 7.0+ (API 24)</span>
+            </div>
+            <h3>Android</h3>
+            <p data-i18n="android_desc">
+              Full support for Lock &amp; Home Screen wallpapers, Jetpack Glance interactive checklist widgets, WorkManager daily refresh, and Calendar Provider sync.
+            </p>
+            <div class="platform-actions">
+              <a
+                href="https://github.com/zahidzta/zticky/releases/latest/download/zticky-v1.0.0.apk"
+                class="btn btn-primary btn-sm js-download-link"
+                data-i18n="android_cta"
+              >Download APK</a>
+            </div>
+          </article>
+
+          <article class="card platform-card platform-ios">
+            <div class="platform-top">
+              <span class="status-pill status-collab" data-i18n="ios_status">Contributors wanted</span>
+              <span class="platform-req">SwiftUI / WidgetKit / KMP</span>
+            </div>
+            <h3>iOS</h3>
+            <p data-i18n="ios_desc">
+              The :sharedLogic module (Room v5 + NotesRepository) already targets iosArm64 and iosSimulatorArm64. Help us build the SwiftUI interface, WidgetKit widgets, and EventKit sync!
+            </p>
+            <div class="platform-actions">
+              <a
+                href="https://github.com/zahidzta/zticky/blob/main/ARCHITECTURE.md"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-secondary btn-sm"
+                data-i18n="ios_cta_arch"
+              >Read ARCHITECTURE.md</a>
+              <a
+                href="https://github.com/zahidzta/zticky/issues"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-ghost btn-sm"
+                data-i18n="ios_cta_collab"
+              >Join on GitHub</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How to Install -->
+    <section id="install" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" data-i18n="install_eyebrow">INSTALLATION GUIDE</span>
+          <h2 data-i18n="install_title">How to install Zticky on Android</h2>
+          <p data-i18n="install_subtitle">
+            Zticky is distributed directly from GitHub Releases without Play Store trackers. Installing the signed APK takes less than a minute.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="card step-card">
+            <span class="step-num">01</span>
+            <h3 data-i18n="step_1_title">Download the APK</h3>
+            <p data-i18n="step_1_desc">Tap "Download APK" above to get the latest signed release file directly from GitHub.</p>
+          </div>
+          <div class="card step-card">
+            <span class="step-num">02</span>
+            <h3 data-i18n="step_2_title">Open the file</h3>
+            <p data-i18n="step_2_desc">Tap the completed download notification or locate the .apk file in your device's Downloads folder.</p>
+          </div>
+          <div class="card step-card">
+            <span class="step-num">03</span>
+            <h3 data-i18n="step_3_title">Allow unknown apps</h3>
+            <p data-i18n="step_3_desc">If Android asks, tap Settings and allow installing apps from your browser or file manager — standard for direct GitHub APKs.</p>
+          </div>
+          <div class="card step-card">
+            <span class="step-num">04</span>
+            <h3 data-i18n="step_4_title">Install &amp; pin</h3>
+            <p data-i18n="step_4_desc">Confirm Install, create your first sticky note, and apply it as a wallpaper or home-screen widget.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Open Source -->
+    <section id="opensource" class="section">
+      <div class="container">
+        <div class="card opensource-box">
+          <div class="opensource-content">
+            <span class="section-eyebrow" data-i18n="oss_eyebrow">OPEN SOURCE · MIT LICENSE</span>
+            <h2 data-i18n="oss_title">Transparent, inspectable, and community-friendly</h2>
+            <p data-i18n="oss_desc">
+              Every line of Zticky is open source under the MIT License. You can inspect how your calendar events and notes stay offline, build the APK from source with Gradle, or open a pull request to help bring Zticky to iOS.
+            </p>
+            <div class="opensource-actions">
+              <a
+                href="https://github.com/zahidzta/zticky"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+                data-i18n="oss_btn_repo"
+              >Explore Repository</a>
+              <a
+                href="https://github.com/zahidzta/zticky/blob/main/ARCHITECTURE.md"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-secondary"
+                data-i18n="oss_btn_arch"
+              >Architecture Docs</a>
+              <a
+                href="https://github.com/zahidzta"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-ghost"
+              >@zahidzta</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo.png" alt="Zticky logo" width="26" height="26" class="brand-logo" />
+        <span>Zticky</span>
+        <span class="footer-sep">·</span>
+        <span data-i18n="footer_license">MIT License</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/zahidzta/zticky" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/zahidzta/zticky/releases" target="_blank" rel="noopener noreferrer" data-i18n="footer_releases">Releases</a>
+        <a href="https://github.com/zahidzta/zticky/blob/main/ARCHITECTURE.md" target="_blank" rel="noopener noreferrer">ARCHITECTURE.md</a>
+        <a href="https://github.com/zahidzta" target="_blank" rel="noopener noreferrer">@zahidzta</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
