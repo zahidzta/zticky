@@ -25,7 +25,15 @@
 **Zticky** keeps your daily reminders, tasks, and calendar events visible without opening another app. Design custom sticky notes and apply them directly to your **Lock Screen / Home Screen wallpaper**, or pin interactive **Jetpack Glance home-screen widgets** with live checklists.
 
 - **100% Offline & Private** — All notes and tasks stay on-device in a local SQLite database (`Room`). No accounts, no cloud servers, no ads, and no telemetry.
-- **Website & Interactive Demo** — Explore features, try the live simulator, and grab the latest APK at **[zahidzta.github.io/zticky](https://zahidzta.github.io/zticky/)**.
+- **Website & Preview** — Explore features, watch the app preview & install walkthrough, and grab the latest APK at **[zahidzta.github.io/zticky](https://zahidzta.github.io/zticky/)**.
+
+---
+
+## Preview
+
+<div align="center">
+  <img src="docs/assets/sample.gif" alt="Zticky app preview" width="260" />
+</div>
 
 ---
 

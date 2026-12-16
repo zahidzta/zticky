@@ -24,7 +24,7 @@
 
       <nav class="nav-links" aria-label="Primary">
         <a href="#features" data-i18n="nav_features">Features</a>
-        <a href="#demo" data-i18n="nav_demo">Interactive Demo</a>
+        <a href="#preview" data-i18n="nav_preview">Preview</a>
         <a href="#platforms" data-i18n="nav_platforms">Platforms</a>
         <a href="#install" data-i18n="nav_install">Install</a>
         <a href="#opensource" data-i18n="nav_opensource">Open Source</a>
@@ -88,7 +88,7 @@
               </svg>
               <span data-i18n="hero_download">Download APK</span>
             </a>
-            <a href="#demo" class="btn btn-secondary btn-lg" data-i18n="hero_try_demo">Try Interactive Demo</a>
+            <a href="#preview" class="btn btn-secondary btn-lg" data-i18n="hero_see_preview">See it in action</a>
             <a
               href="https://github.com/zahidzta/zticky"
               target="_blank"
@@ -104,7 +104,7 @@
           </p>
         </div>
 
-        <div class="hero-visual" aria-hidden="true">
+        <div class="hero-visual">
           <div class="hero-phone">
             <div class="phone-notch"></div>
             <div class="hero-phone-screen">
@@ -113,25 +113,29 @@
               <div class="hero-sticky folded-note">
                 <div class="hero-sticky-title" data-i18n="hero_mock_title">Today's Focus</div>
                 <ul class="hero-sticky-list">
-                  <li data-i18n="hero_mock_item_1">• 10:00 Design sync</li>
-                  <li data-i18n="hero_mock_item_2">• Ship v1.0.0 APK</li>
-                  <li data-i18n="hero_mock_item_3">• Review iOS PRs</li>
+                  <li data-i18n="hero_mock_item_1">• 10:00 Dentist appointment</li>
+                  <li data-i18n="hero_mock_item_2">• Buy groceries</li>
+                  <li data-i18n="hero_mock_item_3">• Pay electricity bill</li>
                 </ul>
                 <span class="fold-corner"></span>
               </div>
               <div class="hero-widget-card">
                 <div class="hero-widget-header">
                   <span data-i18n="hero_mock_widget_title">Checklist</span>
-                  <span class="mini-pill">Glance</span>
+                  <span class="mini-pill" data-i18n="hero_mock_widget_pill">Interactive</span>
                 </div>
-                <div class="hero-check-row done">
+                <button type="button" class="hero-check-row done" role="checkbox" aria-checked="true">
                   <span class="mini-check checked">✓</span>
-                  <span data-i18n="hero_mock_check_1">Morning workout</span>
-                </div>
-                <div class="hero-check-row">
+                  <span class="hero-check-label" data-i18n="hero_mock_check_1">Morning walk</span>
+                </button>
+                <button type="button" class="hero-check-row" role="checkbox" aria-checked="false">
                   <span class="mini-check"></span>
-                  <span data-i18n="hero_mock_check_2">Reply emails</span>
-                </div>
+                  <span class="hero-check-label" data-i18n="hero_mock_check_2">Pick up laundry</span>
+                </button>
+                <button type="button" class="hero-check-row" role="checkbox" aria-checked="false">
+                  <span class="mini-check"></span>
+                  <span class="hero-check-label" data-i18n="hero_mock_check_3">Call Mom</span>
+                </button>
               </div>
             </div>
           </div>
@@ -238,153 +242,40 @@
       </div>
     </section>
 
-    <!-- Interactive Demo -->
-    <section id="demo" class="section section-alt">
+    <!-- App Usage Preview -->
+    <section id="preview" class="section section-alt">
       <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow" data-i18n="demo_eyebrow">INTERACTIVE DEMO</span>
-          <h2 data-i18n="demo_title">Customize a sticky note right in your browser</h2>
-          <p data-i18n="demo_subtitle">
-            Test Zticky's real note styles, color palette, 3×3 wallpaper grid, calendar sync, and interactive checklist widgets before installing.
-          </p>
-        </div>
-
-        <div class="demo-layout">
-          <!-- Controls -->
-          <div class="card demo-controls">
-            <div class="control-group">
-              <span class="control-label" data-i18n="demo_mode_label">Mode</span>
-              <div class="segmented" role="group">
-                <button type="button" class="seg-btn active" data-demo-mode="wallpaper" data-i18n="demo_mode_wallpaper">Wallpaper</button>
-                <button type="button" class="seg-btn" data-demo-mode="widget" data-i18n="demo_mode_widget">Widget</button>
-              </div>
-            </div>
-
-            <div class="control-group hidden" id="widget-type-group">
-              <span class="control-label" data-i18n="demo_widget_type_label">Widget content</span>
-              <div class="segmented" role="group">
-                <button type="button" class="seg-btn" data-widget-type="LISTA" data-i18n="demo_widget_list">List</button>
-                <button type="button" class="seg-btn active" data-widget-type="CHECKLIST" data-i18n="demo_widget_checklist">Checklist</button>
-              </div>
-            </div>
-
-            <div class="control-group">
-              <label class="control-label" for="demo-title-input" data-i18n="demo_note_title_label">Note title</label>
-              <input id="demo-title-input" type="text" class="text-input" maxlength="40" />
-            </div>
-
-            <div class="control-group">
-              <div class="control-row-between">
-                <span class="control-label" data-i18n="demo_tasks_label">Tasks &amp; reminders</span>
-                <button type="button" id="demo-calendar-btn" class="toggle-chip">
-                  <span class="chip-dot"></span>
-                  <span data-i18n="demo_calendar_btn">Sync calendar</span>
-                </button>
-              </div>
-
-              <ul id="demo-task-editor-list" class="task-editor-list"></ul>
-
-              <form id="demo-add-task-form" class="add-task-form">
-                <input
-                  id="demo-new-task-input"
-                  type="text"
-                  class="text-input"
-                  maxlength="50"
-                  data-i18n-placeholder="demo_add_placeholder"
-                  placeholder="Add a reminder..."
-                />
-                <button type="submit" class="btn btn-primary btn-sm" data-i18n="demo_add_btn">Add</button>
-              </form>
-            </div>
-
-            <div class="control-group">
-              <span class="control-label" data-i18n="demo_style_label">Note style (9 designs)</span>
-              <div class="style-grid" id="demo-style-grid"></div>
-            </div>
-
-            <div class="control-group">
-              <div class="control-row-between">
-                <span class="control-label" data-i18n="demo_colors_label">Colors</span>
-                <label class="transparent-check hidden" id="demo-transparent-wrap">
-                  <input type="checkbox" id="demo-transparent-bg" />
-                  <span data-i18n="demo_transparent_bg">Transparent background</span>
-                </label>
-              </div>
-
-              <div class="color-tabs">
-                <button type="button" class="color-tab active" data-color-target="pageBg">
-                  <span class="swatch-preview" id="preview-pageBg"></span>
-                  <span data-i18n="demo_color_bg">Background</span>
-                </button>
-                <button type="button" class="color-tab" data-color-target="noteColor">
-                  <span class="swatch-preview" id="preview-noteColor"></span>
-                  <span data-i18n="demo_color_note">Note</span>
-                </button>
-                <button type="button" class="color-tab" data-color-target="textColor">
-                  <span class="swatch-preview" id="preview-textColor"></span>
-                  <span data-i18n="demo_color_text">Text</span>
-                </button>
-              </div>
-
-              <div class="swatch-row" id="demo-swatches"></div>
-            </div>
-
-            <div class="control-two-col">
-              <div class="control-group" id="demo-position-group">
-                <span class="control-label" data-i18n="demo_position_label">Screen position (3×3)</span>
-                <div class="pos-grid" id="demo-pos-grid" role="group" aria-label="3x3 sticky note position"></div>
-              </div>
-
-              <div class="control-group">
-                <span class="control-label" data-i18n="demo_font_label">Font &amp; size</span>
-                <div class="font-chips" id="demo-font-chips">
-                  <button type="button" class="font-chip active" data-font="sans">Default</button>
-                  <button type="button" class="font-chip" data-font="serif">Serif</button>
-                  <button type="button" class="font-chip" data-font="mono">Mono</button>
-                  <button type="button" class="font-chip" data-font="cursive">Cursive</button>
-                </div>
-                <div class="slider-row">
-                  <input id="demo-size-range" type="range" min="11" max="20" step="1" value="14" />
-                  <span id="demo-size-value" class="size-badge">14sp</span>
-                </div>
-              </div>
-            </div>
+        <div class="showcase-grid">
+          <div class="showcase-copy">
+            <span class="section-eyebrow" data-i18n="preview_eyebrow">APP PREVIEW</span>
+            <h2 data-i18n="preview_title">See how Zticky works on Android</h2>
+            <p class="showcase-subtitle" data-i18n="preview_subtitle">
+              Create notes, pick from 9 geometric styles, customize colors, sync your calendar, and apply them to your wallpaper or home screen in seconds.
+            </p>
+            <ul class="preview-highlights">
+              <li data-i18n="preview_bullet_1">Live preview before applying any wallpaper or widget</li>
+              <li data-i18n="preview_bullet_2">Interactive home-screen checklist synced with Room</li>
+              <li data-i18n="preview_bullet_3">Fast, clean UI with Dark &amp; Light mode support</li>
+            </ul>
+            <a
+              href="https://github.com/zahidzta/zticky/releases/latest/download/zticky-v1.0.0.apk"
+              class="btn btn-primary btn-lg js-download-link"
+              data-i18n="hero_download"
+            >Download APK</a>
           </div>
 
-          <!-- Phone Simulator -->
-          <div class="demo-preview-col">
-            <div class="sim-phone">
+          <div class="media-phone-wrap">
+            <div class="media-phone">
               <div class="phone-notch"></div>
-              <div class="sim-screen" id="sim-screen">
-                <div class="sim-statusbar">
-                  <span>09:41</span>
-                  <span id="sim-mode-pill" class="sim-mode-pill">Wallpaper</span>
-                </div>
-
-                <div class="sim-wallpaper-canvas" id="sim-canvas">
-                  <div class="sim-homescreen-icons" id="sim-homescreen-icons" aria-hidden="true">
-                    <div class="app-dot"></div>
-                    <div class="app-dot"></div>
-                    <div class="app-dot"></div>
-                    <div class="app-dot"></div>
-                  </div>
-
-                  <div class="sim-note" id="sim-note" data-style="FOLDED">
-                    <div class="sim-note-tape" aria-hidden="true"></div>
-                    <div class="sim-note-pin" aria-hidden="true"></div>
-                    <div class="sim-note-header-band" aria-hidden="true"></div>
-                    <div class="sim-note-content">
-                      <div class="sim-note-title" id="sim-note-title"></div>
-                      <ul class="sim-note-items" id="sim-note-items"></ul>
-                    </div>
-                    <div class="sim-note-fold" aria-hidden="true"></div>
-                  </div>
-                </div>
-              </div>
+              <img
+                src="assets/sample.gif"
+                alt="Zticky app usage preview"
+                class="media-gif"
+                width="1080"
+                height="1920"
+                loading="lazy"
+              />
             </div>
-            <p class="sim-hint" id="sim-hint" data-i18n="demo_hint_wallpaper">
-              Move the sticky note across the 3×3 grid or switch to Widget mode to try interactive checkboxes.
-            </p>
           </div>
         </div>
       </div>
@@ -461,26 +352,43 @@
           </p>
         </div>
 
-        <div class="steps-grid">
-          <div class="card step-card">
-            <span class="step-num">01</span>
-            <h3 data-i18n="step_1_title">Download the APK</h3>
-            <p data-i18n="step_1_desc">Tap "Download APK" above to get the latest signed release file directly from GitHub.</p>
+        <div class="install-layout">
+          <div class="steps-grid-2x2">
+            <div class="card step-card">
+              <span class="step-num">01</span>
+              <h3 data-i18n="step_1_title">Download the APK</h3>
+              <p data-i18n="step_1_desc">Tap "Download APK" above to get the latest signed release file directly from GitHub.</p>
+            </div>
+            <div class="card step-card">
+              <span class="step-num">02</span>
+              <h3 data-i18n="step_2_title">Open the file</h3>
+              <p data-i18n="step_2_desc">Tap the completed download notification or locate the .apk file in your device's Downloads folder.</p>
+            </div>
+            <div class="card step-card">
+              <span class="step-num">03</span>
+              <h3 data-i18n="step_3_title">Allow unknown apps</h3>
+              <p data-i18n="step_3_desc">If Android asks, tap Settings and allow installing apps from your browser or file manager — standard for direct GitHub APKs.</p>
+            </div>
+            <div class="card step-card">
+              <span class="step-num">04</span>
+              <h3 data-i18n="step_4_title">Install &amp; pin</h3>
+              <p data-i18n="step_4_desc">Confirm Install, create your first sticky note, and apply it as a wallpaper or home-screen widget.</p>
+            </div>
           </div>
-          <div class="card step-card">
-            <span class="step-num">02</span>
-            <h3 data-i18n="step_2_title">Open the file</h3>
-            <p data-i18n="step_2_desc">Tap the completed download notification or locate the .apk file in your device's Downloads folder.</p>
-          </div>
-          <div class="card step-card">
-            <span class="step-num">03</span>
-            <h3 data-i18n="step_3_title">Allow unknown apps</h3>
-            <p data-i18n="step_3_desc">If Android asks, tap Settings and allow installing apps from your browser or file manager — standard for direct GitHub APKs.</p>
-          </div>
-          <div class="card step-card">
-            <span class="step-num">04</span>
-            <h3 data-i18n="step_4_title">Install &amp; pin</h3>
-            <p data-i18n="step_4_desc">Confirm Install, create your first sticky note, and apply it as a wallpaper or home-screen widget.</p>
+
+          <div class="media-phone-wrap">
+            <div class="media-phone">
+              <div class="phone-notch"></div>
+              <img
+                src="assets/tutorial.gif"
+                alt="Zticky Android APK installation tutorial"
+                class="media-gif"
+                width="1080"
+                height="1920"
+                loading="lazy"
+              />
+            </div>
+            <p class="media-caption" data-i18n="install_video_caption">Step-by-step APK installation walkthrough</p>
           </div>
         </div>
       </div>
